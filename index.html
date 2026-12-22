@@ -35,9 +35,49 @@ main{max-width:1060px;margin:0 auto;padding:34px 20px 60px}.view{display:none}.v
 .zoom-tools button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 .zoom-tools span{min-width:48px;text-align:center;font-size:.78rem;font-weight:750;color:#475569}
 @media(max-width:520px){.zoom-tools{right:10px;bottom:12px}.zoom-tools button{min-width:36px;height:36px}}
+
+/* Playful edu-tech visual refresh */
+:root{--navy:#101d36;--blue:#3168e8;--sky:#edf4ff;--mint:#dff8ef;--sun:#fff3cf;--lilac:#f0eaff}
+.topbar{background:linear-gradient(115deg,#101d36 0%,#172d50 100%)}
+.logo{background:linear-gradient(145deg,#294b7e,#203b68);box-shadow:inset 0 0 0 1px #ffffff20}
+.menu-btn{background:#ffffff16;border-color:#ffffff50;transition:.18s}
+.menu-btn:hover{background:#ffffff2b;transform:translateY(-1px)}
+.hero{background:radial-gradient(circle at 88% 15%,#294b7e 0,transparent 30%),linear-gradient(135deg,#101d36,#172d50)}
+.hero .eyebrow{display:inline-block;background:#ffffff12;border:1px solid #ffffff24;padding:7px 11px;border-radius:999px}
+.btn,.primary,.dash-primary{box-shadow:0 5px 0 #0c2b68;transition:transform .15s,box-shadow .15s}
+.btn:hover,.primary:hover,.dash-primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0c2b68}
+.mode-card,.subject,.dash-card,.panel{border-radius:20px}
+.mode-card,.subject{position:relative;overflow:hidden}
+.mode-card:before,.subject:before{content:"";position:absolute;right:-24px;top:-28px;width:90px;height:90px;border-radius:50%;background:var(--sky);opacity:.7;pointer-events:none}
+.mode-card>* ,.subject>*{position:relative}
+.subject .emoji{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--sky)}
+.drawer{padding:22px 18px;background:linear-gradient(180deg,#fff 0%,#fbfdff 100%)}
+.drawer-head{padding:4px 2px 20px;border-bottom:1px solid #e8eef7;margin-bottom:18px}
+.drawer-brand{display:flex;align-items:center;gap:11px}
+.drawer-logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#e8f1ff,#dceaff);display:grid;place-items:center;font-size:25px}
+.drawer-title{font-weight:900;font-size:1.08rem;letter-spacing:.1px;color:var(--navy)}
+.drawer-brand small{font-size:.74rem;color:#71809a}
+.drawer-section-label{font-size:.67rem;font-weight:850;letter-spacing:1.25px;color:#8a97aa;padding:7px 12px 5px}
+.drawer a,.drawer button{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;margin:3px 0;border-radius:13px;font-weight:650;font-size:.94rem;transition:background .15s,color .15s,transform .15s}
+.drawer a:hover,.drawer button:hover{background:#edf4ff;color:#1e55c7;transform:translateX(2px)}
+.drawer a.active{background:linear-gradient(90deg,#e7f0ff,#f1f6ff);color:#2459c7;box-shadow:inset 3px 0 #3168e8}
+.drawer-icon{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;background:#f0f4fa;font-size:16px}
+.drawer a.active .drawer-icon{background:#d9e8ff}
+.drawer a>span:nth-child(2),.drawer .pdf-toggle>span:nth-child(2){flex:1}
+.drawer-arrow{color:#9aa7b8;font-size:22px;line-height:1}
+.drawer-divider{height:1px;background:#e8eef7;margin:15px 8px}
+.drawer .pdf-toggle{background:#f7f9fc}
+.drawer .pdf-toggle[aria-expanded="true"]{background:#edf4ff;color:#2459c7}
+.drawer .pdf-list{margin:3px 0 8px 14px;padding:5px 0 5px 12px;border-left:2px solid #dbeafe}
+.drawer .pdf-list .pdf-item{background:#f2f7ff;border:1px solid #e5edfa}
+.drawer-footer{margin:20px 5px 0;padding:13px 12px;border-radius:14px;background:linear-gradient(110deg,#edf4ff,#f1edff);color:#405474;font-size:.8rem;font-weight:650}
+.close-btn{background:#f0f4fa;color:#53627a}
+.close-btn:hover{background:#e2ebf8}
+@media(max-width:520px){.drawer{width:min(340px,88vw)}.drawer a,.drawer button{min-height:50px}}
 </style>
 </head>
-<body>\n
+<body>
+
 <div class="zoom-tools" role="group" aria-label="Pengaturan ukuran tampilan">
   <button type="button" id="zoomOut" aria-label="Perkecil tampilan" title="Perkecil">A−</button>
   <span id="zoomLevel" aria-live="polite">100%</span>
@@ -52,13 +92,24 @@ main{max-width:1060px;margin:0 auto;padding:34px 20px 60px}.view{display:none}.v
 </header>
 <div class="drawer-backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Menu utama">
- <div class="drawer-head"><div class="drawer-title">🎓 RUANG UTBK</div><button class="close-btn" id="menuClose" aria-label="Tutup menu">×</button></div>
- <a href="#" data-view="home">Beranda</a><a href="#" data-view="start">Mulai belajar</a><a href="#" data-view="bank">Bank soal</a><a href="#" data-view="simulation">Simulasi UTBK</a><a href="#" data-view="progress">Progres belajar</a>
- <button type="button" class="pdf-toggle" id="pdfToggle" aria-expanded="false" aria-controls="pdfList">Download modul PDF <span class="pdf-chevron" aria-hidden="true">⌄</span></button>
+ <div class="drawer-head">
+  <div class="drawer-brand"><div class="drawer-logo">🎓</div><div><div class="drawer-title">RUANG UTBK</div><small>Teman belajar SNBT</small></div></div>
+  <button class="close-btn" id="menuClose" aria-label="Tutup menu">×</button>
+ </div>
+ <div class="drawer-section-label">MENU UTAMA</div>
+ <a href="#" data-view="home"><span class="drawer-icon">⌂</span><span>Beranda</span><span class="drawer-arrow">›</span></a>
+ <a href="#" data-view="start"><span class="drawer-icon">🚀</span><span>Mulai belajar</span><span class="drawer-arrow">›</span></a>
+ <a href="#" data-view="bank"><span class="drawer-icon">📚</span><span>Bank soal</span><span class="drawer-arrow">›</span></a>
+ <a href="#" data-view="simulation"><span class="drawer-icon">⏱️</span><span>Simulasi UTBK</span><span class="drawer-arrow">›</span></a>
+ <a href="#" data-view="progress"><span class="drawer-icon">📈</span><span>Progres belajar</span><span class="drawer-arrow">›</span></a>
+ <div class="drawer-divider"></div>
+ <div class="drawer-section-label">MATERI & INFORMASI</div>
+ <button type="button" class="pdf-toggle" id="pdfToggle" aria-expanded="false" aria-controls="pdfList"><span class="drawer-icon">📥</span><span>Download modul PDF</span><span class="pdf-chevron" aria-hidden="true">⌄</span></button>
  <div class="pdf-list" id="pdfList" hidden>
   <a class="pdf-item" href="assets/MMASNBT2025_compressed.pdf" target="_blank" rel="noopener"><span class="pdf-icon">📄</span><span><b>Modul Materi SNBT 2025</b><small>PDF · MMASNBT 2025</small></span><span class="pdf-download" aria-hidden="true">↗</span></a>
  </div>
- <a href="#" data-view="about">Tentang RUANG UTBK</a>
+ <a href="#" data-view="about"><span class="drawer-icon">💡</span><span>Tentang RUANG UTBK</span><span class="drawer-arrow">›</span></a>
+ <div class="drawer-footer"><span>✨</span> Belajar konsisten, raih targetmu!</div>
 </aside>
 <section class="hero" id="hero">
  <div class="hero-inner"><div class="eyebrow">Teman belajar persiapan SNBT</div><h1>Satu langkah lebih dekat menuju PTN impian.</h1><p>Belajar, berlatih, dan ukur kemampuanmu. Mulai dari latihan mandiri hingga simulasi UTBK.</p><button class="btn" id="startBtn">Mulai belajar →</button></div>
@@ -146,11 +197,11 @@ function saveProgress(c,t){let p=getProgress();p.attempts++;p.correct+=c;p.total
 function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(name+"View").classList.add("active");$("hero").style.display=name==="home"?"block":"none";closeMenu();if(name==="progress")renderProgress();if(name==="home")renderDashboard();if(name==="bank")renderBankSubjects($("bankSearch").value);window.scrollTo({top:0,behavior:"smooth"})}
 function closeMenu(){$("drawer").classList.remove("open");$("backdrop").classList.remove("show")}
 $("menuOpen").onclick=()=>{$("drawer").classList.add("open");$("backdrop").classList.add("show")};$("menuClose").onclick=closeMenu;$("backdrop").onclick=closeMenu;
-document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();showView(el.dataset.view)}));
+document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();document.querySelectorAll(".drawer [data-view]").forEach(a=>a.classList.toggle("active",a===el));showView(el.dataset.view)}));
 const pdfToggle=$("pdfToggle"),pdfList=$("pdfList");
 pdfToggle.onclick=()=>{const expanded=pdfToggle.getAttribute("aria-expanded")==="true";pdfToggle.setAttribute("aria-expanded",String(!expanded));pdfList.hidden=expanded};
 
-$("topHome").onclick=e=>{e.preventDefault();showView("home")};$("startBtn").onclick=()=>showView("start");$("practiceBtn").onclick=()=>showView("start");$("simBtn").onclick=()=>openSimulationSetup();
+$("topHome").onclick=e=>{e.preventDefault();document.querySelectorAll(".drawer [data-view]").forEach(a=>a.classList.toggle("active",a.dataset.view==="home"));showView("home")};$("startBtn").onclick=()=>showView("start");$("practiceBtn").onclick=()=>showView("start");$("simBtn").onclick=()=>openSimulationSetup();
 function makeSubjectCard(c,detail){let b=document.createElement("button");b.className="subject";let total=data.filter(d=>d.c===c).length;b.innerHTML=`<span class="emoji">${icons[c]||"📘"}</span><b>${c}</b><small>${total} soal tersedia</small>${detail?`<span class="bank-start">Mulai kerjakan →</span>`:""}`;b.onclick=()=>startPractice(c);return b}
 function renderSubjects(){$("subjects").innerHTML="";categories.forEach(c=>$("subjects").append(makeSubjectCard(c,false)))}
 function renderBankSubjects(query=""){$("bankSubjects").innerHTML="";let q=query.trim().toLocaleLowerCase("id"),filtered=categories.filter(c=>c.toLocaleLowerCase("id").includes(q));filtered.forEach(c=>$("bankSubjects").append(makeSubjectCard(c,true)));$("bankCount").textContent=`Menampilkan ${filtered.length} dari ${categories.length} subtes · ${data.length} soal tersedia`;if(!filtered.length)$("bankSubjects").innerHTML='<p class="notice">Kategori tidak ditemukan. Coba kata kunci lain.</p>'}
