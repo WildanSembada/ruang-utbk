@@ -12,6 +12,16 @@ button,a{font:inherit}.topbar{height:72px;background:var(--navy);color:white;dis
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.15rem;letter-spacing:.2px}.logo{width:40px;height:40px;border-radius:13px;background:#203b68;display:grid;place-items:center;font-size:22px}
 .menu-btn{width:42px;height:42px;border:1px solid #ffffff38;background:#ffffff12;color:white;border-radius:12px;font-size:24px;cursor:pointer}.top-spacer{flex:1}.top-link{color:#dbeafe;text-decoration:none;font-size:.92rem}
 .drawer-backdrop{position:fixed;inset:0;background:#07132680;z-index:20;display:none}.drawer{position:fixed;z-index:21;top:0;left:0;bottom:0;width:min(320px,86vw);background:white;padding:22px;transform:translateX(-105%);transition:.22s;box-shadow:10px 0 35px #07132630}.drawer.open{transform:translateX(0)}.drawer-backdrop.show{display:block}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.drawer-title{font-weight:850;font-size:1.1rem}.close-btn{border:0;background:#eef2f7;border-radius:10px;width:38px;height:38px;font-size:22px;cursor:pointer}.drawer a,.drawer button{display:block;width:100%;text-align:left;padding:13px 12px;margin:4px 0;border:0;border-radius:10px;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}.drawer a:hover,.drawer button:hover{background:var(--sky)}
+
+.drawer .nav-parent{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800}
+.nav-parent .nav-parent-label{display:flex;align-items:center;gap:12px}
+.nav-parent .nav-chevron{font-size:20px;transition:transform .18s ease}
+.nav-parent[aria-expanded="true"] .nav-chevron{transform:rotate(180deg)}
+.drawer .nav-sublist{margin:0 0 7px 14px;padding:4px 0 4px 12px;border-left:2px solid #dbeafe}
+.drawer .nav-sublist[hidden]{display:none}
+.drawer .nav-sublist a{padding:11px 12px;margin:2px 0;background:#f5f8fc;font-size:.94rem}
+.drawer .nav-sublist a:before{content:"↳";color:#64748b;margin-right:9px}
+
 .drawer .pdf-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pdf-chevron{font-size:20px;transition:transform .18s ease}
 .pdf-toggle[aria-expanded="true"] .pdf-chevron{transform:rotate(180deg)}
@@ -98,8 +108,10 @@ main{max-width:1060px;margin:0 auto;padding:34px 20px 60px}.view{display:none}.v
  </div>
  <div class="drawer-section-label">MENU UTAMA</div>
  <a href="#" data-view="home"><span class="drawer-icon">⌂</span><span>Beranda</span><span class="drawer-arrow">›</span></a>
- <a href="#" data-view="start"><span class="drawer-icon">🚀</span><span>Mulai belajar</span><span class="drawer-arrow">›</span></a>
- <a href="#" data-view="bank"><span class="drawer-icon">📚</span><span>Bank soal</span><span class="drawer-arrow">›</span></a>
+ <button type="button" class="nav-parent" id="practiceToggle" aria-expanded="false" aria-controls="practiceSubmenu"><span class="nav-parent-label"><span class="drawer-icon">📚</span><span>Latihan Mandiri</span></span><span class="nav-chevron" aria-hidden="true">⌄</span></button>
+ <div class="nav-sublist" id="practiceSubmenu" hidden>
+  <a href="#" data-view="bank"><span>Bank Soal</span></a>
+ </div>
  <a href="#" data-view="simulation"><span class="drawer-icon">⏱️</span><span>Simulasi UTBK</span><span class="drawer-arrow">›</span></a>
  <a href="#" data-view="progress"><span class="drawer-icon">📈</span><span>Progres belajar</span><span class="drawer-arrow">›</span></a>
  <div class="drawer-divider"></div>
@@ -112,7 +124,7 @@ main{max-width:1060px;margin:0 auto;padding:34px 20px 60px}.view{display:none}.v
  <div class="drawer-footer"><span>✨</span> Belajar konsisten, raih targetmu!</div>
 </aside>
 <section class="hero" id="hero">
- <div class="hero-inner"><div class="eyebrow">Teman belajar persiapan SNBT</div><h1>Satu langkah lebih dekat menuju PTN impian.</h1><p>Belajar, berlatih, dan ukur kemampuanmu. Mulai dari latihan mandiri hingga simulasi UTBK.</p><button class="btn" id="startBtn">Mulai belajar →</button></div>
+ <div class="hero-inner"><div class="eyebrow">Teman belajar persiapan SNBT</div><h1>Satu langkah lebih dekat menuju PTN impian.</h1><p>Belajar, berlatih, dan ukur kemampuanmu. Mulai dari latihan mandiri hingga simulasi UTBK.</p><button class="btn" id="startBtn">Lihat bank soal →</button></div>
 </section>
 <main>
 <section class="view active" id="homeView">
@@ -129,14 +141,9 @@ main{max-width:1060px;margin:0 auto;padding:34px 20px 60px}.view{display:none}.v
  </div>
  <div class="section-head"><h2>Pilih cara belajar</h2><p>Latihan mandiri atau uji kemampuan lewat simulasi.</p></div>
  <div class="mode-grid">
-  <button class="mode-card" id="practiceBtn"><span class="mode-icon">📚</span><b>Latihan mandiri</b><small>Kerjakan soal tanpa batas waktu dan pelajari pembahasannya.</small></button>
+  <button class="mode-card" id="practiceBtn"><span class="mode-icon">📚</span><b>Latihan mandiri</b><small>Pilih kategori di Bank Soal, kerjakan tanpa batas waktu, dan pelajari pembahasannya.</small></button>
   <button class="mode-card" id="simBtn"><span class="mode-icon">⏱️</span><b>Simulasi UTBK</b><small>Atur jumlah soal dan durasi, lalu kerjakan dengan timer dan navigasi ujian.</small></button>
  </div>
-</section>
-<section class="view" id="startView">
- <button class="back" data-view="home">← Kembali ke beranda</button>
- <div class="section-head"><h2>Latihan mandiri</h2><p>Pilih subtes dan langsung mulai mengerjakan soal tanpa batas waktu.</p></div>
- <div class="grid" id="subjects"></div>
 </section>
 <section class="view" id="bankView">
  <button class="back" data-view="home">← Kembali ke beranda</button>
@@ -181,7 +188,7 @@ main{max-width:1060px;margin:0 auto;padding:34px 20px 60px}.view{display:none}.v
   <p class="notice" id="quizNotice">Latihan mandiri tidak menggunakan timer. Progres tersimpan di browser perangkat ini.</p>
  </div>
 </section>
-<section class="view" id="resultView"><div class="panel result"><h2 id="resultTitle">Hasil latihan</h2><strong id="resultScore">0/0</strong><p id="resultText"></p><button class="primary" id="again">Ulangi</button> <button class="secondary" data-view="start">Pilih kategori lain</button></div></section>
+<section class="view" id="resultView"><div class="panel result"><h2 id="resultTitle">Hasil latihan</h2><strong id="resultScore">0/0</strong><p id="resultText"></p><button class="primary" id="again">Ulangi</button> <button class="secondary" data-view="bank">Pilih kategori lain</button></div></section>
 <section class="view" id="progressView"><button class="back" data-view="home">← Kembali</button><div class="section-head"><h2>Progres belajar</h2><p>Ringkasan latihan yang tersimpan di browser ini.</p></div><div class="panel"><div class="stats" id="progressStats"></div><p class="notice">Data tersimpan secara lokal di perangkat dan browser ini. Jika data browser dihapus atau berganti perangkat, progres tidak ikut berpindah.</p><button class="secondary" id="clearProgress">Hapus progres lokal</button></div></section>
 <section class="view" id="aboutView"><button class="back" data-view="home">← Kembali</button><div class="panel"><h2>Tentang RUANG UTBK</h2><p>RUANG UTBK adalah ruang belajar mandiri yang menyediakan latihan soal dan pembahasan gratis. Materi latihan disusun untuk membantu memahami konsep dan membangun kebiasaan belajar.</p><p class="notice">Soal latihan di website ini bersifat edukatif, bukan soal resmi atau bocoran SNBT.</p></div></section>
 </main>
@@ -194,16 +201,18 @@ let mode="practice",items=[...data],idx=0,answers={},currentCategory="all",timer
 const key="ruang_utbk_progress_v2";
 function getProgress(){try{return JSON.parse(localStorage.getItem(key))||{attempts:0,correct:0,total:0}}catch{return {attempts:0,correct:0,total:0}}}
 function saveProgress(c,t){let p=getProgress();p.attempts++;p.correct+=c;p.total+=t;localStorage.setItem(key,JSON.stringify(p))}
-function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(name+"View").classList.add("active");$("hero").style.display=name==="home"?"block":"none";closeMenu();if(name==="progress")renderProgress();if(name==="home")renderDashboard();if(name==="bank")renderBankSubjects($("bankSearch").value);window.scrollTo({top:0,behavior:"smooth"})}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(name+"View").classList.add("active");$("hero").style.display=name==="home"?"block":"none";if(name==="bank"){practiceToggle.setAttribute("aria-expanded","true");practiceSubmenu.hidden=false}else if(name!=="quiz"&&name!=="result"){practiceToggle.setAttribute("aria-expanded","false");practiceSubmenu.hidden=true}closeMenu();if(name==="progress")renderProgress();if(name==="home")renderDashboard();if(name==="bank")renderBankSubjects($("bankSearch").value);window.scrollTo({top:0,behavior:"smooth"})}
 function closeMenu(){$("drawer").classList.remove("open");$("backdrop").classList.remove("show")}
 $("menuOpen").onclick=()=>{$("drawer").classList.add("open");$("backdrop").classList.add("show")};$("menuClose").onclick=closeMenu;$("backdrop").onclick=closeMenu;
 document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();document.querySelectorAll(".drawer [data-view]").forEach(a=>a.classList.toggle("active",a===el));showView(el.dataset.view)}));
 const pdfToggle=$("pdfToggle"),pdfList=$("pdfList");
 pdfToggle.onclick=()=>{const expanded=pdfToggle.getAttribute("aria-expanded")==="true";pdfToggle.setAttribute("aria-expanded",String(!expanded));pdfList.hidden=expanded};
+const practiceToggle=$("practiceToggle"),practiceSubmenu=$("practiceSubmenu");
+practiceToggle.onclick=()=>{const expanded=practiceToggle.getAttribute("aria-expanded")==="true";practiceToggle.setAttribute("aria-expanded",String(!expanded));practiceSubmenu.hidden=expanded};
 
-$("topHome").onclick=e=>{e.preventDefault();document.querySelectorAll(".drawer [data-view]").forEach(a=>a.classList.toggle("active",a.dataset.view==="home"));showView("home")};$("startBtn").onclick=()=>showView("start");$("practiceBtn").onclick=()=>showView("start");$("simBtn").onclick=()=>openSimulationSetup();
+
+$("topHome").onclick=e=>{e.preventDefault();document.querySelectorAll(".drawer [data-view]").forEach(a=>a.classList.toggle("active",a.dataset.view==="home"));showView("home")};$("startBtn").onclick=()=>showView("bank");$("practiceBtn").onclick=()=>showView("bank");$("simBtn").onclick=()=>openSimulationSetup();
 function makeSubjectCard(c,detail){let b=document.createElement("button");b.className="subject";let total=data.filter(d=>d.c===c).length;b.innerHTML=`<span class="emoji">${icons[c]||"📘"}</span><b>${c}</b><small>${total} soal tersedia</small>${detail?`<span class="bank-start">Mulai kerjakan →</span>`:""}`;b.onclick=()=>startPractice(c);return b}
-function renderSubjects(){$("subjects").innerHTML="";categories.forEach(c=>$("subjects").append(makeSubjectCard(c,false)))}
 function renderBankSubjects(query=""){$("bankSubjects").innerHTML="";let q=query.trim().toLocaleLowerCase("id"),filtered=categories.filter(c=>c.toLocaleLowerCase("id").includes(q));filtered.forEach(c=>$("bankSubjects").append(makeSubjectCard(c,true)));$("bankCount").textContent=`Menampilkan ${filtered.length} dari ${categories.length} subtes · ${data.length} soal tersedia`;if(!filtered.length)$("bankSubjects").innerHTML='<p class="notice">Kategori tidak ditemukan. Coba kata kunci lain.</p>'}
 $("bankSearch").addEventListener("input",e=>renderBankSubjects(e.target.value));
 function startPractice(c){clearInterval(timerId);mode="practice";currentCategory=c;items=data.filter(d=>d.c===c);idx=0;answers={};flagged=new Set();finished=false;beginQuiz()}
@@ -243,7 +252,7 @@ function renderNav(){if(mode!=="simulation")return;$("navGrid").innerHTML="";for
 function renderQuestion(){let q=items[idx],a=answers[idx];$("meta").textContent=mode==="simulation"?`SOAL ${idx-sectionStart+1} DARI ${sectionEnd-sectionStart} · ${q.c.toUpperCase()}`:`SOAL ${idx+1} DARI ${items.length} · ${q.c.toUpperCase()}`;$("question").textContent=q.q;$("options").innerHTML="";q.o.forEach((v,i)=>{let l=document.createElement("label");l.className="option";l.innerHTML=`<input type="radio" name="answer" value="${i}" ${a&&a.choice===i?"checked":""} ${a&&mode==="practice"?"disabled":""}><span><b>${String.fromCharCode(65+i)}.</b> ${v}</span>`;if(a&&mode==="practice"){if(i===q.a)l.classList.add("correct");else if(i===a.choice)l.classList.add("wrong")}if(mode==="simulation")l.querySelector("input").onchange=()=>{answers[idx]={choice:i};renderQuestion()};$("options").append(l)});$("explain").className="explain"+(a&&mode==="practice"?" show":"");$("explain").textContent=a&&mode==="practice"?(a.choice===q.a?"Benar! ":"Belum tepat. ")+q.x:"";$("check").disabled=!!a||finished;$("prev").disabled=mode==="simulation"?idx===sectionStart:idx===0;$("next").disabled=mode==="practice"&&!a;$("next").textContent=idx===(mode==="simulation"?sectionEnd-1:items.length-1)?(mode==="simulation"?"Soal terakhir":"Selesaikan"):(mode==="simulation"?"Berikutnya →":"Soal berikutnya →");let done=Object.keys(answers).length;$("bar").style.width=(mode==="simulation"?((idx-sectionStart+1)/(sectionEnd-sectionStart)*100):(done/items.length*100))+"%";$("score").textContent=mode==="simulation"?`Terjawab: ${done}/160`:`Terjawab: ${done}`;$("flagQuestion").classList.toggle("active",flagged.has(idx));$("flagQuestion").textContent=flagged.has(idx)?"⚑ Hapus tanda ragu":"⚑ Tandai ragu-ragu";if(mode==="simulation"){$("sectionProgress").innerHTML=`Subtes <b>${simSectionIndex+1} dari 7</b> · ${sectionEnd} dari 160 soal keseluruhan`;$("bar").style.width=((idx-sectionStart+1)/(sectionEnd-sectionStart)*100)+"%"}renderNav()}
 $("flagQuestion").onclick=()=>{if(flagged.has(idx))flagged.delete(idx);else flagged.add(idx);renderQuestion()};
 $("check").onclick=()=>{let selected=document.querySelector('input[name="answer"]:checked');if(!selected){alert("Pilih salah satu jawaban terlebih dahulu.");return}answers[idx]={choice:Number(selected.value)};renderQuestion()};
-$("quizBack").onclick=()=>{if(mode==="simulation"){if(confirm("Keluar dari simulasi? Jawaban yang sudah tersimpan tidak akan dinilai.")){clearInterval(timerId);showView("home")}}else showView("start")};
+$("quizBack").onclick=()=>{if(mode==="simulation"){if(confirm("Keluar dari simulasi? Jawaban yang sudah tersimpan tidak akan dinilai.")){clearInterval(timerId);showView("home")}}else showView("bank")};
 $("prev").onclick=()=>{let min=mode==="simulation"?sectionStart:0;if(idx>min){idx--;renderQuestion()}};
 $("next").onclick=()=>{let max=mode==="simulation"?sectionEnd-1:items.length-1;if(idx<max){idx++;renderQuestion()}else if(mode==="practice")finishQuiz(false)};
 $("submitSimulation").onclick=()=>{let unanswered=0;for(let i=sectionStart;i<sectionEnd;i++)if(answers[i]===undefined)unanswered++;let last=simSectionIndex===simSections.length-1;let msg=last?`Akhiri ujian? ${unanswered?unanswered+" soal subtes ini belum dijawab. ":""}Setelah dikumpulkan, jawaban tidak dapat diubah.`:`Akhiri subtes ${simSectionIndex+1}? ${unanswered?unanswered+" soal belum dijawab. ":""}Kamu tidak dapat kembali ke subtes ini setelah lanjut.`;if(confirm(msg))endSimulationSection(false)};
@@ -251,10 +260,10 @@ function endSimulationSection(timeout){clearInterval(timerId);if(timeout)alert(`
 function finishQuiz(timeout){if(finished)return;finished=true;clearInterval(timerId);let correct=items.reduce((n,q,i)=>n+(answers[i]&&answers[i].choice===q.a?1:0),0),answered=Object.keys(answers).length,percent=Math.round(correct/items.length*100);saveProgress(correct,items.length);showView("result");$("resultTitle").textContent=mode==="simulation"?"Hasil Simulasi UTBK-SNBT":"Latihan selesai";$("resultScore").textContent=`${correct}/${items.length}`;let resultHtml=`<p>Jawaban benar: <b>${correct}</b> dari ${items.length} soal (${percent}%). ${answered<items.length?`${items.length-answered} soal tidak dijawab. `:""}${timeout?"Waktu subtes terakhir telah habis. ":""}</p>`;if(mode==="simulation"){resultHtml+=`<div class="result-breakdown"><div class="result-chip"><b>${answered}/${items.length}</b><br><small>Soal terjawab</small></div><div class="result-chip"><b>${items.length-answered}</b><br><small>Belum dijawab</small></div><div class="result-chip"><b>${flagged.size}</b><br><small>Ditandai ragu</small></div><div class="result-chip"><b>${percent}%</b><br><small>Akurasi latihan</small></div></div><h3 style="text-align:left">Hasil per subtes</h3><div class="result-breakdown">`;simSections.forEach(sec=>{let group=items.map((q,i)=>({q,i})).filter(x=>x.q.c===sec.name),right=group.filter(x=>answers[x.i]&&answers[x.i].choice===x.q.a).length;resultHtml+=`<div class="result-chip"><b>${sec.name}</b><br><small>${right}/${group.length} benar</small></div>`});resultHtml+=`</div><h3 style="text-align:left">Pembahasan soal</h3>`}else resultHtml+=`<p>Berikut pembahasan setiap soal:</p>`;items.forEach((q,i)=>{let user=answers[i],right=user&&user.choice===q.a;resultHtml+=`<div class="review-item"><b>Soal ${i+1} · ${right?"Benar":user?"Belum tepat":"Tidak dijawab"}</b><p>${q.q}</p><small>Jawaban benar: ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}</small><p>${q.x}</p></div>`});$("resultText").innerHTML=resultHtml;$("again").textContent=mode==="simulation"?"Simulasi baru":"Ulangi latihan"}
 $("again").onclick=()=>{if(mode==="simulation")openSimulationSetup();else startPractice(currentCategory)};
 function renderDashboard(){let p=getProgress(),accuracy=p.total?Math.round(p.correct/p.total*100):0;$("dashAttempts").textContent=p.attempts;$("dashTotal").textContent=p.total;$("dashAccuracy").textContent=accuracy+"%";$("dashMessage").textContent=p.attempts?"Progresmu terus tercatat. Pertahankan konsistensimu!":"Mulai bangun progres belajarmu!";$("dashDetail").textContent=p.attempts?`${p.correct} jawaban benar dari ${p.total} soal yang telah dikerjakan.`:"Selesaikan latihan pertama untuk melihat ringkasan hasilmu di sini."}
-$("dashStart").onclick=()=>showView("start");$("dashProgress").onclick=()=>showView("progress");
+$("dashStart").onclick=()=>showView("bank");$("dashProgress").onclick=()=>showView("progress");
 function renderProgress(){let p=getProgress();$("progressStats").innerHTML=`<span><b>${p.attempts}</b> sesi selesai</span><span><b>${p.correct}</b> jawaban benar</span><span><b>${p.total}</b> total soal dikerjakan</span>`}
 $("clearProgress").onclick=()=>{if(confirm("Hapus semua progres yang tersimpan di browser ini?")){localStorage.removeItem(key);renderProgress()}}
-renderSubjects();renderBankSubjects();renderDashboard();
+renderBankSubjects();renderDashboard();
 
 // Kontrol ukuran tampilan: tombol dan pinch-to-zoom browser sama-sama dapat digunakan.
 let pageZoom=1;
