@@ -12,6 +12,15 @@ button,a{font:inherit}.topbar{height:72px;background:var(--navy);color:white;dis
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.15rem;letter-spacing:.2px}.logo{width:40px;height:40px;border-radius:13px;background:#203b68;display:grid;place-items:center;font-size:22px}
 .menu-btn{width:42px;height:42px;border:1px solid #ffffff38;background:#ffffff12;color:white;border-radius:12px;font-size:24px;cursor:pointer}.top-spacer{flex:1}.top-link{color:#dbeafe;text-decoration:none;font-size:.92rem}
 .drawer-backdrop{position:fixed;inset:0;background:#07132680;z-index:20;display:none}.drawer{position:fixed;z-index:21;top:0;left:0;bottom:0;width:min(320px,86vw);background:white;padding:22px;transform:translateX(-105%);transition:.22s;box-shadow:10px 0 35px #07132630}.drawer.open{transform:translateX(0)}.drawer-backdrop.show{display:block}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.drawer-title{font-weight:850;font-size:1.1rem}.close-btn{border:0;background:#eef2f7;border-radius:10px;width:38px;height:38px;font-size:22px;cursor:pointer}.drawer a,.drawer button{display:block;width:100%;text-align:left;padding:13px 12px;margin:4px 0;border:0;border-radius:10px;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}.drawer a:hover,.drawer button:hover{background:var(--sky)}
+.drawer .pdf-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pdf-chevron{font-size:20px;transition:transform .18s ease}
+.pdf-toggle[aria-expanded="true"] .pdf-chevron{transform:rotate(180deg)}
+.drawer .pdf-list{margin:0 0 6px 10px;padding:4px 0 4px 10px;border-left:2px solid #dbeafe}
+.drawer .pdf-list[hidden]{display:none}
+.drawer .pdf-list .pdf-item{display:flex;align-items:center;gap:10px;padding:11px 10px;margin:2px 0;background:#f5f8fc;font-size:.92rem}
+.pdf-icon{font-size:20px}.pdf-item span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}
+.pdf-item small{font-size:.75rem;color:#64748b}.pdf-download{font-size:18px;color:#64748b}
+
 .hero{background:var(--navy);color:white;padding:64px 20px 76px}.hero-inner{max-width:1060px;margin:auto}.eyebrow{color:#93c5fd;font-weight:750;font-size:.78rem;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.1;margin:14px 0;max-width:700px;letter-spacing:-1.3px}.hero p{color:#cbd5e1;max-width:620px;margin:0 0 26px;font-size:1.08rem}.btn{display:inline-block;background:white;color:var(--navy);padding:13px 20px;border-radius:13px;text-decoration:none;font-weight:800;border:0;cursor:pointer}
 main{max-width:1060px;margin:0 auto;padding:34px 20px 60px}.view{display:none}.view.active{display:block}.section-head{margin:8px 0 20px}.section-head h2{margin:0;font-size:1.65rem}.section-head p{margin:5px 0 0;color:var(--muted)}
 .mode-grid,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mode-card,.subject{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left;color:var(--ink);cursor:pointer;transition:.15s}.mode-card:hover,.subject:hover{border-color:#8bb4ff;box-shadow:0 8px 24px #1d4ed810;transform:translateY(-2px)}.mode-icon,.subject .emoji{font-size:1.8rem}.mode-card b,.subject b{display:block;font-size:1.05rem;margin:9px 0 3px}.mode-card small,.subject small{color:var(--muted)}
@@ -30,7 +39,11 @@ main{max-width:1060px;margin:0 auto;padding:34px 20px 60px}.view{display:none}.v
 <aside class="drawer" id="drawer" aria-label="Menu utama">
  <div class="drawer-head"><div class="drawer-title">🎓 RUANG UTBK</div><button class="close-btn" id="menuClose" aria-label="Tutup menu">×</button></div>
  <a href="#" data-view="home">Beranda</a><a href="#" data-view="start">Mulai belajar</a><a href="#" data-view="start">Bank soal</a><a href="#" data-view="simulation">Simulasi UTBK</a><a href="#" data-view="progress">Progres belajar</a>
- <a href="assets/MMASNBT2025_compressed.pdf" target="_blank" rel="noopener">Download modul PDF</a><a href="#" data-view="about">Tentang RUANG UTBK</a>
+ <button type="button" class="pdf-toggle" id="pdfToggle" aria-expanded="false" aria-controls="pdfList">Download modul PDF <span class="pdf-chevron" aria-hidden="true">⌄</span></button>
+ <div class="pdf-list" id="pdfList" hidden>
+  <a class="pdf-item" href="assets/MMASNBT2025_compressed.pdf" target="_blank" rel="noopener"><span class="pdf-icon">📄</span><span><b>Modul Materi SNBT 2025</b><small>PDF · MMASNBT 2025</small></span><span class="pdf-download" aria-hidden="true">↗</span></a>
+ </div>
+ <a href="#" data-view="about">Tentang RUANG UTBK</a>
 </aside>
 <section class="hero" id="hero">
  <div class="hero-inner"><div class="eyebrow">Teman belajar persiapan SNBT</div><h1>Satu langkah lebih dekat menuju PTN impian.</h1><p>Belajar, berlatih, dan ukur kemampuanmu. Mulai dari latihan mandiri hingga simulasi UTBK.</p><button class="btn" id="startBtn">Mulai belajar →</button></div>
@@ -89,6 +102,9 @@ function showView(name){document.querySelectorAll(".view").forEach(v=>v.classLis
 function closeMenu(){$("drawer").classList.remove("open");$("backdrop").classList.remove("show")}
 $("menuOpen").onclick=()=>{$("drawer").classList.add("open");$("backdrop").classList.add("show")};$("menuClose").onclick=closeMenu;$("backdrop").onclick=closeMenu;
 document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();showView(el.dataset.view)}));
+const pdfToggle=$("pdfToggle"),pdfList=$("pdfList");
+pdfToggle.onclick=()=>{const expanded=pdfToggle.getAttribute("aria-expanded")==="true";pdfToggle.setAttribute("aria-expanded",String(!expanded));pdfList.hidden=expanded};
+
 $("topHome").onclick=e=>{e.preventDefault();showView("home")};$("startBtn").onclick=()=>showView("start");$("practiceBtn").onclick=()=>showView("start");$("simBtn").onclick=()=>startSimulation();
 function renderSubjects(){$("subjects").innerHTML="";categories.forEach(c=>{let b=document.createElement("button");b.className="subject";b.innerHTML=`<span class="emoji">${icons[c]||"📘"}</span><b>${c}</b><small>${data.filter(d=>d.c===c).length} soal latihan</small>`;b.onclick=()=>startPractice(c);$("subjects").append(b)})}
 function startPractice(c){mode="practice";currentCategory=c;items=data.filter(d=>d.c===c);beginQuiz()}
